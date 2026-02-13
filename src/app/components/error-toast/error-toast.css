@@ -1,0 +1,27 @@
+:host {
+    position: absolute;
+    bottom: 2em;
+    padding: 0.7em 1em;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 0.5em;
+    
+    color: rgb(17, 0, 0);
+
+    /* From https://css.glass */
+    background: rgba(194, 142, 142, 0.623);
+    border-radius: 8px;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+    backdrop-filter: blur(1px);
+    -webkit-backdrop-filter: blur(1px);
+
+    button {
+        cursor: pointer;
+        font-weight: 700;
+    }
+    button:hover {
+        text-decoration: underline;
+        color: rgb(54, 7, 7);
+    }
+}

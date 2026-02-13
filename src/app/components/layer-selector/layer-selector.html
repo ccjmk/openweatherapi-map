@@ -1,0 +1,10 @@
+<h3>Layers</h3>
+@if (offset() > 0) {
+    <p>Disabled for forecast</p>
+} @else {
+    @for(opt of options; track $index) {
+        <button (click)="layerChanged.emit(opt)" [class.active]="opt === layer()">
+            {{ opt }}
+        </button>
+    }
+}

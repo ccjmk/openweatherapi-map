@@ -1,0 +1,47 @@
+@if (weather()) {
+    <ng-container *ngTemplateOutlet="weatherData" />
+} @else {
+    <ng-container *ngTemplateOutlet="noData" />
+}
+
+<ng-template #noData>
+    <h2>No weather data</h2>
+</ng-template>
+
+<ng-template #weatherData>
+    @let w = weather()!;
+
+    <app-weather-data>
+        <h3 label>Temperature</h3>
+        <span content>{{ w.main.temp.toFixed(1) }}°C</span>
+    </app-weather-data>
+
+    <!-- this can be restyled, just using the vanilla html Details for simplicity -->
+    <details>
+        <summary>More info..</summary>
+        <app-weather-data>
+            <h3 label>Feels like</h3>
+            <span content>{{ w.main.feels_like.toFixed(1) }}°C</span>
+        </app-weather-data>
+
+        <app-weather-data>
+            <h3 label>Wind</h3>
+            <span content>{{ w.wind?.speed }} m/s {{ w.wind?.deg | degreesToDirections }}</span>
+        </app-weather-data>
+
+        <app-weather-data>
+            <h3 label>Humidity</h3>
+            <span content>{{ w.main.humidity }}%</span>
+        </app-weather-data>
+
+        <app-weather-data>
+            <h3 label>Clouds</h3>
+            <span content>{{ w.clouds?.all }}%</span>
+        </app-weather-data>
+
+        <app-weather-data>
+            <h3 label>Pressure</h3>
+            <span content>{{ w.main.pressure }} hPa</span>
+        </app-weather-data>
+    </details>
+</ng-template>

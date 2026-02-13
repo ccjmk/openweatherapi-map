@@ -1,0 +1,19 @@
+<input
+    [ngModel]="timeOffset()"
+    (change)="onRelease($event)"
+    type="range"
+    id="time"
+    class="slider"
+    name="time"
+    list="markers"
+    min="0"
+    max="39"
+/>
+
+<label for="time">
+    @if(timeOffset() === 0) {
+        Current Weather
+    } @else {
+        {{ forecastDt() | forecastTimeOffset }}
+    }
+</label>

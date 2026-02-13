@@ -1,0 +1,34 @@
+<main>
+  <aside>
+    <app-location-panel
+      [location]="location()"
+      [lngLat]="mapProps().lngLat"
+    />
+    <app-weather-panel
+      [offset]="mapProps().timeOffset"
+      [weather]="selectedWeather()"
+    />
+    <app-layer-selector
+      [offset]="mapProps().timeOffset"
+      [layer]="mapProps().layer"
+      (layerChanged)="onLayerChanged($event)"
+    />
+  </aside>
+  <app-time-navigator
+    [timeOffset]="mapProps().timeOffset"
+    [forecastDt]="forecastDt()"
+    (timeOffsetChanged)="onTimeOffsetSliderChanged($event)"
+  />
+  <app-map
+    [lngLat]="mapProps().lngLat"
+    [zoom]="mapProps().zoom"
+    [offset]="mapProps().timeOffset"
+    [layer]="mapProps().layer"
+    (lngLatChanged)="onLngLatChanged($event)"
+  />
+  @if (showErrorToast()) {
+    <app-error-toast
+      (retry)="onRetry()"
+    />
+  }
+</main>

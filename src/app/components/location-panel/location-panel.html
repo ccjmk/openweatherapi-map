@@ -1,0 +1,6 @@
+@if (location()) {
+    <h2>{{ location()?.name }}, {{ location()?.country }}</h2>
+} @else {
+    <h2>No Data</h2>
+}
+<p>({{ lngLat().lng.toFixed(4) }}, {{ lngLat().lat.toFixed(4) }})</p>

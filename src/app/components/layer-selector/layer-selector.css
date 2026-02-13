@@ -1,0 +1,24 @@
+:host {
+    padding: 1em;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5em;
+    width: 180px;
+
+    button {
+        border: 1px solid rgba(0, 0, 0, 0.2);
+        background-color: rgba(255, 255, 255, 0.2);
+        border-radius: 0.25em;
+    }
+    button:hover {
+        backdrop-filter: blur(1px);
+    }
+    button:active {
+        background-color: rgba(208, 207, 240, 0.2);
+        backdrop-filter: blur(0.1px);
+    }
+    button.active {
+        background-color: rgba(238, 240, 207, 0.404);
+        backdrop-filter: blur(0.1px);
+    }
+}

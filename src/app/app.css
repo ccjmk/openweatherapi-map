@@ -1,0 +1,29 @@
+:host {
+    main>aside {
+        position: absolute;
+        top: 1em;
+        left: 1em;
+        z-index: 1;
+
+        display: flex;
+        flex-direction: column;
+        gap: 1em;
+
+        * {
+            /* From https://css.glass */
+            background: rgba(255, 255, 255, 0.38);
+            border-radius: 8px;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(1px);
+            -webkit-backdrop-filter: blur(1px);
+        }
+    }
+
+    app-time-navigator {
+        position: absolute;
+        top: 1em;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 1;
+    }
+}
